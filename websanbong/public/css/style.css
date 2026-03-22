@@ -1,0 +1,248 @@
+/* Premium Web Design System */
+:root {
+    --primary: #10b981; /* Emerald */
+    --primary-dark: #059669;
+    --secondary: #3b82f6; /* Blue */
+    --accent: #f59e0b; /* Amber for highlights */
+    --bg-light: #f4f7f6;
+    --surface: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --radius-xl: 20px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+    --shadow-float: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--bg-light);
+    background-image: url('https://static.vecteezy.com/system/resources/thumbnails/002/869/529/small/modern-football-stadium-background-free-vector.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(244, 247, 246, 0.5); 
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: -1;
+}
+
+/* Glassmorphism Navbar */
+.navbar {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.nav-link {
+    position: relative;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 50%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 70%;
+}
+
+/* Cards & Layout */
+.card {
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+a .card, button .card, .card.hover-elevate {
+    cursor: pointer;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-float) !important;
+    z-index: 10;
+}
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Stunning Dashboard Stat Cards */
+.bg-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important; color: white !important;}
+.bg-info { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important; color: white !important;}
+.bg-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; color: white !important;}
+.bg-secondary { background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important; color: white !important;}
+.bg-primary { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important; color: white !important;}
+.bg-dark { background: linear-gradient(135deg, #1e293b 0%, #111827 100%) !important; }
+
+/* Modern Buttons */
+.btn {
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary), #2563eb);
+    border: none;
+    color: white;
+}
+.btn-success {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    color: white;
+}
+.btn-warning {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    border: none;
+    color: #fff !important;
+}
+.btn-outline-danger {
+    border: 2px solid #ef4444;
+    color: #ef4444;
+}
+.btn-outline-danger:hover {
+    background: #ef4444;
+    color: white;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(0,0,0,0.3);
+}
+
+/* Table Design */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+}
+.table thead th {
+    border: none !important;
+    background: transparent !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+.table tbody tr {
+    background: var(--surface) !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    border-radius: var(--radius-md);
+    transition: transform 0.2s, background 0.3s;
+}
+.table tbody tr:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06) !important;
+    z-index: 100;
+}
+.table td {
+    vertical-align: middle;
+    border: none !important;
+}
+.table td:first-child { border-top-left-radius: var(--radius-md); border-bottom-left-radius: var(--radius-md); }
+.table td:last-child { border-top-right-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
+
+/* Forms & Inputs */
+.form-control, .form-select {
+    border-radius: var(--radius-md);
+    border: 2px solid #e2e8f0;
+    padding: 0.75rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+/* Interactive Pitch Map */
+.pitch-card {
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 1rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f8fafc;
+    position: relative;
+    overflow: hidden;
+}
+.pitch-card:hover {
+    border-color: var(--primary);
+    background: #ecfdf5;
+    transform: translateY(-2px);
+}
+.btn-check:checked + .pitch-card {
+    border-color: var(--primary-dark);
+    background: #d1fae5;
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.2) !important;
+}
+.pitch-card .field-lines {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px; height: 50px;
+    border: 2px solid rgba(16,185,129,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.pitch-card .field-line-center {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    border-left: 2px solid rgba(16,185,129,0.15);
+    pointer-events: none;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+/* Login specific layout */
+.login-box {
+    padding: 3rem 2.5rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+}
+.login-page-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: transparent;
+}
